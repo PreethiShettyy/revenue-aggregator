@@ -1,0 +1,10 @@
+[
+  { "product": "Espresso Machine", "revenue": 4520.00 },
+  { "product": "Cold Brew Kit", "revenue": 1310.50 },
+  { "product": "Ceramic Mug Set", "revenue": 890.25 },
+  { "product": "Pour-Over Dripper", "revenue": 640.00 },
+  { "product": "Espresso Machine", "revenue": 1980.00 },
+  { "product": "Bean Grinder", "revenue": 2210.75 },
+  { "product": "Travel Tumbler", "revenue": 455.00 },
+  { "product": "Milk Frother", "revenue": 1120.00 }
+]

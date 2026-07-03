@@ -1,0 +1,13 @@
+{
+  "name": "revenue-aggregator",
+  "version": "1.0.0",
+  "description": "MVP revenue aggregator — merges branch sales, sorts, filters, and totals revenue.",
+  "type": "module",
+  "scripts": {
+    "start": "node serve.mjs",
+    "test": "node --test --watch",
+    "test:ci": "node --test"
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}

@@ -1,0 +1,375 @@
+/* ==========================================================================
+   Design tokens
+   Concept: a merged register tape — three branches' receipts rolled into
+   one ledger. Paper, ink, hairline rules, and a rubber ink-stamp total.
+   ========================================================================== */
+:root {
+  --paper: #ffffff;
+  --card: #fcfbf8;
+  --ink: #1a1a1e;
+  --ink-soft: #6b6a63;
+  --rule: #dedad0;
+  --rule-strong: #c9c4b6;
+  --stamp-red: #c41e3a;
+  --ledger-green: #1f7a4d;
+  --focus: #1f6fb2;
+
+  --font-display: "JetBrains Mono", ui-monospace, monospace;
+  --font-body: "Inter", system-ui, sans-serif;
+
+  --radius: 3px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  background-image:
+    linear-gradient(var(--rule) 1px, transparent 1px);
+  background-size: 100% 32px;
+  background-attachment: local;
+  color: var(--ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+.page {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 48px 20px 96px;
+}
+
+/* ---------------------------- Receipt header ---------------------------- */
+
+.receipt {
+  background: var(--card);
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius);
+  box-shadow: 0 1px 0 var(--rule), 0 14px 30px -22px rgba(26, 26, 30, 0.4);
+  position: relative;
+  overflow: hidden;
+  animation: rise 480ms ease-out both;
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.perforation {
+  height: 14px;
+  background-image: radial-gradient(circle at 10px 0, transparent 6px, var(--paper) 6.5px);
+  background-size: 20px 14px;
+  background-repeat: repeat-x;
+}
+
+.receipt__body {
+  padding: 28px 32px 8px;
+}
+
+.eyebrow {
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin: 0 0 6px;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 28px;
+  letter-spacing: -0.01em;
+  margin: 0 0 4px;
+}
+
+.subtitle {
+  font-size: 14px;
+  color: var(--ink-soft);
+  margin: 0 0 24px;
+  line-height: 1.5;
+}
+
+.branch-tags {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+.branch-tag {
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 500;
+  padding: 4px 9px;
+  border: 1px dashed var(--rule-strong);
+  border-radius: 999px;
+  color: var(--ink-soft);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.branch-tag__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ink-soft);
+}
+
+.branch-tag[data-status="loaded"] .branch-tag__dot {
+  background: var(--ledger-green);
+}
+.branch-tag[data-status="loaded"] {
+  color: var(--ink);
+  border-color: var(--ledger-green);
+}
+
+.branch-tag[data-status="error"] .branch-tag__dot {
+  background: var(--stamp-red);
+}
+.branch-tag[data-status="error"] {
+  color: var(--stamp-red);
+  border-color: var(--stamp-red);
+}
+
+/* ---------------------------- Search field ---------------------------- */
+
+.search-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 0 22px;
+  border-top: 1px solid var(--rule);
+}
+
+.search-row label {
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
+.search-row .search-field {
+  flex: 1;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.search-row input {
+  width: 100%;
+  font-family: var(--font-body);
+  font-size: 14px;
+  padding: 9px 12px 9px 30px;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius);
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.search-row input:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+}
+
+.search-row input::placeholder {
+  color: #a8a49a;
+}
+
+.search-icon {
+  position: absolute;
+  left: 10px;
+  width: 13px;
+  height: 13px;
+  color: var(--ink-soft);
+  pointer-events: none;
+}
+
+.result-count {
+  font-family: var(--font-display);
+  font-size: 12px;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
+/* ------------------------------- Table ------------------------------- */
+
+.ledger-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.ledger-table thead th {
+  text-align: left;
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  padding: 0 0 10px;
+  border-bottom: 1px solid var(--rule-strong);
+}
+
+.ledger-table th.col-revenue,
+.ledger-table td.col-revenue {
+  text-align: right;
+}
+
+.ledger-table tbody td {
+  padding: 11px 0;
+  border-bottom: 1px dashed var(--rule);
+  font-size: 14px;
+}
+
+.ledger-table tbody tr:last-child td {
+  border-bottom: 1px solid var(--rule-strong);
+}
+
+.ledger-table td.col-product {
+  font-weight: 500;
+}
+
+.ledger-table td.col-revenue {
+  font-family: var(--font-display);
+  font-weight: 500;
+}
+
+.ledger-table tbody tr {
+  animation: fadein 320ms ease-out both;
+}
+
+@keyframes fadein {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.empty-row td {
+  padding: 32px 0;
+  text-align: center;
+  color: var(--ink-soft);
+  font-size: 14px;
+  border-bottom: none;
+}
+
+/* ------------------------------ Total / stamp ------------------------------ */
+
+.total-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px 0 30px;
+  gap: 16px;
+}
+
+.total-label {
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.stamp {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 22px;
+  color: var(--stamp-red);
+  border: 2.5px solid var(--stamp-red);
+  border-radius: 6px;
+  padding: 6px 16px;
+  transform: rotate(-2.5deg);
+  display: inline-block;
+  position: relative;
+  transition: transform 180ms ease;
+}
+
+.stamp::before {
+  content: "TOTAL";
+  position: absolute;
+  top: -9px;
+  left: 14px;
+  background: var(--card);
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  padding: 0 4px;
+}
+
+.receipt:hover .stamp {
+  transform: rotate(-1deg) scale(1.02);
+}
+
+/* ------------------------------- States ------------------------------- */
+
+.state-block {
+  padding: 40px 32px 48px;
+  text-align: center;
+}
+
+.state-block p {
+  color: var(--ink-soft);
+  font-size: 14px;
+  margin: 8px 0 0;
+}
+
+.spinner {
+  width: 22px;
+  height: 22px;
+  border: 2.5px solid var(--rule-strong);
+  border-top-color: var(--stamp-red);
+  border-radius: 50%;
+  margin: 0 auto;
+  animation: spin 800ms linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.error-block {
+  color: var(--stamp-red);
+}
+
+.footer-note {
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 11px;
+  color: var(--ink-soft);
+  letter-spacing: 0.06em;
+  margin-top: 20px;
+}
+
+@media (max-width: 520px) {
+  .receipt__body {
+    padding: 22px 18px 4px;
+  }
+  .title {
+    font-size: 22px;
+  }
+  .search-row {
+    flex-wrap: wrap;
+  }
+  .result-count {
+    order: 3;
+    width: 100%;
+  }
+}

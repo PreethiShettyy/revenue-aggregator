@@ -1,0 +1,9 @@
+[
+  { "product": "Cold Brew Kit", "revenue": 990.00 },
+  { "product": "Bean Grinder", "revenue": 1305.40 },
+  { "product": "French Press", "revenue": 760.00 },
+  { "product": "Milk Frother", "revenue": 640.60 },
+  { "product": "Ceramic Mug Set", "revenue": 1450.00 },
+  { "product": "Drip Filter Papers", "revenue": 210.00 },
+  { "product": "Espresso Machine", "revenue": 3320.00 }
+]

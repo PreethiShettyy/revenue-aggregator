@@ -1,0 +1,9 @@
+[
+  { "product": "Travel Tumbler", "revenue": 980.00 },
+  { "product": "French Press", "revenue": 1120.00 },
+  { "product": "Bean Grinder", "revenue": 505.00 },
+  { "product": "Espresso Machine", "revenue": 2760.00 },
+  { "product": "Reusable Filter", "revenue": 330.00 },
+  { "product": "Drip Filter Papers", "revenue": 190.00 },
+  { "product": "Pour-Over Dripper", "revenue": 415.50 }
+]
